@@ -1,0 +1,29 @@
+/* Doublelight Atelier — page shell. The whole game lives on one canvas
+   so the twin pictures, HUD and markers always share one coordinate
+   system; CSS only centres it and paints the room around it. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(1100px 620px at 50% -8%, #3b2a63 0%, #1d1738 55%, #120e26 100%);
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+#stage { line-height: 0; }
+#board {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 214, 150, 0.18);
+  outline: none;
+  cursor: crosshair;
+  background: #171233;
+}
+#board:focus-visible { box-shadow: 0 0 0 3px #ffd166, 0 24px 70px rgba(0,0,0,.65); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
